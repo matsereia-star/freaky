@@ -36,7 +36,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* película: mexa aqui para mais ou menos grão */
-  --grain-opacity: 0.16;      /* 0 = sem grão */
+  --grain-opacity: 0.075;     /* 0 = sem grão */
   --grain-speed: 0.55s;       /* tempo de um ciclo de fotogramas */
   --vignette: 0.72;           /* 0 = sem vinheta */
   --flicker: 0.05;            /* oscilação de luz do projetor */
@@ -579,7 +579,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .film-look { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
 .film-look__grain {
   position: absolute; inset: -60px;
-  background-size: 220px 220px;
+  background-size: 140px 140px;
   opacity: var(--grain-opacity);
   mix-blend-mode: screen;
   animation: grain var(--grain-speed) steps(1) infinite;

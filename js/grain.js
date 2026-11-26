@@ -24,7 +24,7 @@
       const light = v > 0.5;
       const shade = light ? 200 + Math.random() * 55 : Math.random() * 45;
       d[i] = d[i + 1] = d[i + 2] = shade;
-      d[i + 3] = Math.pow(Math.random(), 1.6) * 255;
+      d[i + 3] = Math.pow(Math.random(), 2.2) * 255;
     }
     g.putImageData(img, 0, 0);
     return c.toDataURL('image/png');
