@@ -20,6 +20,7 @@
   /* tipo */
   --f-logo: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --f-wordmark: 'IM Fell English SC', 'Cormorant', Georgia, 'Times New Roman', serif; /* fonte da logo: troque aqui */
+  --f-headline: 'Cinzel', 'Cormorant', Georgia, 'Times New Roman', serif; /* títulos de seção, categorias e filmes */
   --f-display: 'Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --f-body: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
 
@@ -227,11 +228,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hero__title {
   margin: 0; max-width: 20ch;
-  font: 400 clamp(2.3rem, 1rem + 4.3vw, 4.5rem)/1.06 var(--f-wordmark);
-  letter-spacing: 0;
+  font: 600 clamp(1.9rem, 0.9rem + 3.6vw, 3.9rem)/1.12 var(--f-headline);
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
-.hero__title em { display: block; font-style: normal; color: var(--bone-dim); } /* a fonte não tem itálico: a segunda frase se diferencia pela cor */
+.hero__title em { display: block; font-style: normal; color: var(--bone-dim); } /* Cinzel não tem itálico: a segunda frase se diferencia pela cor */
 .hero__lead { margin: 0; max-width: 58ch; font-size: var(--t-lg); color: var(--bone-dim); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .hero__stats {
@@ -282,7 +283,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .row__text { min-width: 0; display: grid; gap: 0.55rem; }
 .row__count { color: var(--bone-faint); letter-spacing: 0.12em; margin-left: 0.4em; }
-.row__title { margin: 0; font: 500 var(--t-xl)/1.05 var(--f-display); text-wrap: balance; }
+.row__title { margin: 0; font: 600 clamp(1.3rem, 1rem + 1.3vw, 1.9rem)/1.15 var(--f-headline); letter-spacing: 0.02em; text-wrap: balance; }
 .row__line { margin: 0; color: var(--bone-dim); font-size: var(--t-sm); max-width: 60ch; }
 .row__nav { display: flex; gap: 0.5rem; flex: none; }
 .arrow {
@@ -393,8 +394,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .moods { padding-block: clamp(48px, 7vw, 96px) clamp(16px, 2vw, 24px); border-top: 1px solid var(--line); }
 .moods > .wrap { display: block; }
 .moods__head { display: grid; gap: 0.75rem; margin-bottom: 2rem; }
-.moods__title { margin: 0; font: 500 var(--t-2xl)/1 var(--f-display); text-wrap: balance; }
-.moods__title em { color: var(--blood-text); }
+.moods__title { margin: 0; font: 600 clamp(1.8rem, 0.9rem + 3vw, 3.2rem)/1.1 var(--f-headline); letter-spacing: 0.01em; text-wrap: balance; }
+.moods__title em { color: var(--blood-text); font-style: normal; }
 .moods__lead { margin: 0; color: var(--bone-dim); }
 .moods__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .mood {
@@ -412,7 +413,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mood:focus-visible::before { opacity: 1; }
 .mood > * { position: relative; }
 .mood__label { font: 500 var(--t-xs)/1 var(--f-logo); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blood-text); }
-.mood__title { font: italic 500 1.75rem/1.05 var(--f-display); text-wrap: balance; }
+.mood__title { font: 600 1.3rem/1.15 var(--f-headline); letter-spacing: 0.03em; text-wrap: balance; }
 .mood__line { font-size: var(--t-sm); color: var(--bone-dim); }
 .mood__count { margin-top: 0.5rem; font: 500 var(--t-xs)/1 var(--f-logo); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone-faint); }
 
@@ -433,7 +434,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .back:hover { color: var(--bone); }
 .film__headline { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 300px); gap: clamp(28px, 5vw, 72px); align-items: end; }
 .film__titles { min-width: 0; display: grid; gap: 1.25rem; }
-.film__title { margin: 0; font: 500 var(--t-3xl)/0.95 var(--f-display); letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: anywhere; }
+.film__title { margin: 0; font: 600 clamp(2rem, 0.9rem + 4.2vw, 4.2rem)/1.05 var(--f-headline); letter-spacing: 0.01em; text-wrap: balance; overflow-wrap: anywhere; }
 .film__meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: var(--t-sm); color: var(--bone-dim); }
 .film__original { font-style: italic; color: var(--bone); }
 .film__tagline { margin: 0; max-width: 32ch; font: italic 500 clamp(1.3rem, 1rem + 1vw, 1.75rem)/1.2 var(--f-display); color: var(--bone); }
