@@ -26,6 +26,7 @@ python3 -m http.server 8000
 - **Cards**: ao passar o mouse aparecem o Índice Freaky, ano, duração, a frase do filme e os medidores de medo, gore e tensão.
 - **Ficha do filme** (`#filme-<id>`): sinopse, veredito do Freaky, medidor de estrago, trailer, notas (IMDb, Rotten Tomatoes, Metacritic, Letterboxd), ficha técnica e recomendações.
 - **Busca**: ícone de lupa ou tecla `/`.
+- **Film grain**: grão de película animado sobre o site inteiro, com vinheta, oscilação de luz de projetor e riscos/poeira ocasionais (`js/grain.js`). A intensidade fica nas variáveis `--grain-*` e `--vignette` no topo do CSS.
 - **Névoa**: canvas animado no banner e na ficha; tudo surge desfocado ao rolar a página para baixo ou os carrosséis para o lado. Quem usa "reduzir movimento" no sistema vê tudo parado.
 
 ## Estrutura
@@ -36,6 +37,9 @@ css/styles.css    visual (cores e fontes no topo, em :root)
 js/data.js        categorias, sensações e os 53 filmes
 js/art.js         cartazes gerados (enquanto não temos os oficiais)
 js/fog.js         efeito de névoa
+js/grain.js       film grain, vinheta e riscos
+js/config.js      token do TMDB
+js/tmdb.js        pôsteres, fundos e trailers via TMDB
 js/app.js         telas, navegação, busca e animações
 ```
 
@@ -52,6 +56,14 @@ trailer: 'ID_DO_YOUTUBE',             // toca o trailer embutido na ficha
 
 Sem `trailer`, o botão abre a busca do trailer no YouTube.
 
+## Ligar o TMDB
+
+1. Crie uma conta grátis e peça uma chave em https://www.themoviedb.org/settings/api
+2. Cole o *Token de Acesso de Leitura* (v4) ou a chave v3 em `js/config.js`.
+3. Abra o site. Os cartazes são trocados por pôsteres oficiais e a ficha passa a tocar o trailer. Sem token, ou se a API falhar, o site usa as artes geradas.
+
+Os resultados ficam 30 dias em `localStorage`. O token fica visível no código (site estático), então use só o de leitura.
+
 ## Observações
 
 - **Cartazes**: são artes tipográficas geradas pelo próprio site (cores e um símbolo abstrato por filme). Pôsteres oficiais têm direitos autorais; o caminho certo é puxá-los de uma API licenciada como o TMDB.
@@ -59,7 +71,7 @@ Sem `trailer`, o botão abre a busca do trailer no YouTube.
 
 ## Próximos passos
 
-1. Integrar a API do TMDB (pôsteres, trailers, elenco) e a OMDb (notas atualizadas).
+1. TMDB: pôsteres, fundos e trailers já estão. Falta elenco e a OMDb (notas atualizadas).
 2. Player e streaming dos filmes.
 3. Contas, lista "Quero ver" e histórico.
 4. Empacotar como app (PWA primeiro; depois React Native ou Capacitor, reaproveitando `data.js`).

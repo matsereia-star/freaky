@@ -395,6 +395,12 @@
       const film = byId[route.id];
       view.innerHTML = detail(film);
       document.title = `${film.title} · Freaky`;
+      if (F.tmdb) {
+        F.tmdb.trailer(film).then((id) => {
+          const frame = $('.trailer__frame');
+          if (id && frame && current && current.id === film.id && !$('.trailer__iframe', frame)) frame.innerHTML = trailerBlock(film);
+        });
+      }
       window.scrollTo(0, 0);
     } else {
       view.innerHTML = home();

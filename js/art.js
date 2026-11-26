@@ -154,11 +154,11 @@
   // Cartaz 2:3
   F.poster = function (film) {
     if (film.poster) {
-      return `<div class="art art--img"><img src="${film.poster}" alt="" loading="lazy"></div>`;
+      return `<div class="art art--img" data-film="${film.id}"><img src="${film.poster}" alt="" loading="lazy"></div>`;
     }
     const variant = hash(film.id) % 2 ? 'top' : 'bottom';
     return `
-      <div class="art art--${variant}" style="${vars(film)}" aria-hidden="true">
+      <div class="art art--${variant}" data-film="${film.id}" style="${vars(film)}" aria-hidden="true">
         <div class="art__bg"></div>
         ${svg(film)}
         <div class="art__grain"></div>
@@ -173,10 +173,10 @@
   // Fundo largo para a ficha do filme
   F.backdrop = function (film) {
     if (film.backdrop) {
-      return `<div class="art art--wide art--img"><img src="${film.backdrop}" alt=""></div>`;
+      return `<div class="art art--wide art--img" data-film="${film.id}"><img src="${film.backdrop}" alt=""></div>`;
     }
     return `
-      <div class="art art--wide" style="${vars(film)}" aria-hidden="true">
+      <div class="art art--wide" data-film="${film.id}" style="${vars(film)}" aria-hidden="true">
         <div class="art__bg"></div>
         ${svg(film, '-150 0 350 300')}
         <div class="art__grain"></div>
