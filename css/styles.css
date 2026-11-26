@@ -36,7 +36,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* película: mexa aqui para mais ou menos grão */
-  --grain-opacity: 0.075;     /* 0 = sem grão */
+  --grain-opacity: 0.05;      /* 0 = sem grão */
   --grain-speed: 0.55s;       /* tempo de um ciclo de fotogramas */
   --vignette: 0.72;           /* 0 = sem vinheta */
   --flicker: 0.05;            /* oscilação de luz do projetor */
@@ -575,7 +575,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 
-/* ── Película: grão, vinheta, oscilação e riscos (js/grain.js) ─────────── */
+/* ── Película: grão, vinheta e oscilação (js/grain.js) ─────────── */
 .film-look { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
 .film-look__grain {
   position: absolute; inset: -60px;
@@ -591,9 +591,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(0, 0, 0, calc(var(--vignette) * 0.55)) 78%, rgba(0, 0, 0, var(--vignette)) 100%);
 }
 .film-look__flicker { position: absolute; inset: 0; background: #000; opacity: 0; animation: flicker 3.7s steps(1) infinite; }
-.film-look__marks .mark { position: absolute; display: block; }
-.mark--scratch { width: 1px; background: rgba(230, 224, 214, 0.28); }
-.mark--dust { border-radius: 50%; background: rgba(230, 224, 214, 0.4); }
 
 @keyframes grain {
   0%   { transform: translate(0, 0); }
