@@ -576,7 +576,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
 /* ── Película: grão, vinheta e oscilação (js/grain.js) ─────────── */
-.film-look { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+.film-look { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
 .film-look__grain {
   position: absolute; inset: -60px;
   background-size: 140px 140px;
