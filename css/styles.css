@@ -19,6 +19,7 @@
 
   /* tipo */
   --f-logo: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-wordmark: 'Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; /* fonte da logo: troque aqui */
   --f-display: 'Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --f-body: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
 
@@ -83,15 +84,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ── Logo ─────────────────────────────────────────────────────────────── */
 .logo {
-  font-family: var(--f-logo);
-  font-weight: 500;
-  font-stretch: 112%;
-  font-size: 1.05rem;
-  letter-spacing: 0.48em;
-  margin-right: -0.48em; /* compensa o espaçamento da última letra */
+  font-family: var(--f-wordmark);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em; /* compensa o espaçamento da última letra */
   color: var(--bone);
 }
-.logo--small { font-size: 0.85rem; }
+.logo--small { font-size: 1.15rem; }
 
 /* ── Botões ───────────────────────────────────────────────────────────── */
 .btn {
@@ -151,16 +153,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .veil .fog { position: absolute; inset: 0; width: 100%; height: 100%; }
 .veil__logo {
   position: relative;
-  font: 500 clamp(1.6rem, 1rem + 3vw, 3rem)/1 var(--f-logo);
+  font: 600 clamp(2rem, 1.2rem + 4vw, 4.2rem)/1 var(--f-wordmark);
   font-stretch: 112%;
-  letter-spacing: 0.6em; margin-right: -0.6em;
+  letter-spacing: 0.4em; margin-right: -0.4em;
   animation: emerge 1.6s var(--ease) both;
 }
 .veil.is-gone { opacity: 0; filter: blur(12px); pointer-events: none; }
 
 @keyframes emerge {
-  from { opacity: 0; filter: blur(18px); letter-spacing: 0.9em; }
-  to { opacity: 1; filter: blur(0); letter-spacing: 0.6em; }
+  from { opacity: 0; filter: blur(18px); letter-spacing: 0.7em; }
+  to { opacity: 1; filter: blur(0); letter-spacing: 0.4em; }
 }
 
 /* ── Animação: surgir da névoa ────────────────────────────────────────── */
