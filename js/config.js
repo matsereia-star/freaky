@@ -11,5 +11,5 @@
  * permissão de escrita. Quando o site ganhar um servidor, mova a chamada para lá.
  */
 window.FREAKY_CONFIG = {
-  tmdbToken: ''
+  tmdbToken: 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0ZmJmY2EwZjRiNmZjNzMyYzY5Njc0NmI2Y2M3YWE1MiIsIm5iZiI6MTc5Nzc5NjI1MC43MTQsInN1YiI6IjZiMjgzMTlhOTc0MGIzMWJhZTZiYzJmNSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.5JNaoNYFMgWcPtyc2RkP-QpH9FD-SCXoyoBuCTDZElQ'
 };
